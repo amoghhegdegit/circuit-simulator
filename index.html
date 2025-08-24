@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electronic Circuit Simulator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <h1>Electronic Circuit Simulator</h1>
+            <div class="controls">
+                <button id="clearBtn" class="btn">Clear Circuit</button>
+                <button id="simulateBtn" class="btn btn-primary">Simulate</button>
+                <button id="stopBtn" class="btn btn-danger">Stop</button>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <aside class="component-palette">
+                <h3>Components</h3>
+                <div class="component-category">
+                    <h4>Power Sources</h4>
+                    <div class="component-item" data-component="battery" draggable="true">
+                        <div class="component-icon">🔋</div>
+                        <span>Battery</span>
+                    </div>
+                    <div class="component-item" data-component="voltage_source" draggable="true">
+                        <div class="component-icon">⚡</div>
+                        <span>DC Voltage Source</span>
+                    </div>
+                    <div class="component-item" data-component="ac_source" draggable="true">
+                        <div class="component-icon">〰️</div>
+                        <span>AC Voltage Source</span>
+                    </div>
+                    <div class="component-item" data-component="current_source" draggable="true">
+                        <div class="component-icon">🔄</div>
+                        <span>Current Source</span>
+                    </div>
+                    <div class="component-item" data-component="pulse_generator" draggable="true">
+                        <div class="component-icon">⬜</div>
+                        <span>Pulse Generator</span>
+                    </div>
+                    <div class="component-item" data-component="noise_generator" draggable="true">
+                        <div class="component-icon">📡</div>
+                        <span>Noise Generator</span>
+                    </div>
+                    <div class="component-item" data-component="ground" draggable="true">
+                        <div class="component-icon">⏚</div>
+                        <span>Ground</span>
+                    </div>
+                </div>
+                
+                <div class="component-category">
+                    <h4>Passive Components</h4>
+                    <div class="component-item" data-component="resistor" draggable="true">
+                        <div class="component-icon">⚡</div>
+                        <span>Resistor</span>
+                    </div>
+                    <div class="component-item" data-component="capacitor" draggable="true">
+                        <div class="component-icon">⚡</div>
+                        <span>Capacitor</span>
+                    </div>
+                    <div class="component-item" data-component="variable_capacitor" draggable="true">
+                        <div class="component-icon">⚡</div>
+                        <span>Variable Capacitor</span>
+                    </div>
+                    <div class="component-item" data-component="inductor" draggable="true">
+                        <div class="component-icon">🌀</div>
+                        <span>Inductor</span>
+                    </div>
+                    <div class="component-item" data-component="transformer" draggable="true">
+                        <div class="component-icon">🌀</div>
+                        <span>Transformer</span>
+                    </div>
+                    <div class="component-item" data-component="crystal" draggable="true">
+                        <div class="component-icon">💎</div>
+                        <span>Crystal Oscillator</span>
+                    </div>
+                </div>
+                
+                <div class="component-category">
+                    <h4>Semiconductors</h4>
+                    <div class="component-item" data-component="diode" draggable="true">
+                        <div class="component-icon">🔺</div>
+                        <span>Diode</span>
+                    </div>
+                    <div class="component-item" data-component="led" draggable="true">
+                        <div class="component-icon">💡</div>
+                        <span>LED</span>
+                    </div>
+                    <div class="component-item" data-component="npn_transistor" draggable="true">
+                        <div class="component-icon">🔀</div>
+                        <span>NPN Transistor</span>
+                    </div>
+                </div>
+                
+                <div class="component-category">
+                    <h4>Logic Gates</h4>
+                    <div class="component-item" data-component="and_gate" draggable="true">
+                        <div class="component-icon">🔀</div>
+                        <span>AND Gate</span>
+                    </div>
+                    <div class="component-item" data-component="or_gate" draggable="true">
+                        <div class="component-icon">🔁</div>
+                        <span>OR Gate</span>
+                    </div>
+                    <div class="component-item" data-component="not_gate" draggable="true">
+                        <div class="component-icon">🔄</div>
+                        <span>NOT Gate</span>
+                    </div>
+                    <div class="component-item" data-component="nand_gate" draggable="true">
+                        <div class="component-icon">🚫</div>
+                        <span>NAND Gate</span>
+                    </div>
+                    <div class="component-item" data-component="xor_gate" draggable="true">
+                        <div class="component-icon">⚡</div>
+                        <span>XOR Gate</span>
+                    </div>
+                </div>
+                
+                <div class="component-category">
+                    <h4>Measurement Tools</h4>
+                    <div class="component-item" data-component="voltmeter" draggable="true">
+                        <div class="component-icon">📊</div>
+                        <span>Voltmeter</span>
+                    </div>
+                    <div class="component-item" data-component="ammeter" draggable="true">
+                        <div class="component-icon">📈</div>
+                        <span>Ammeter</span>
+                    </div>
+                    <div class="component-item" data-component="oscilloscope" draggable="true">
+                        <div class="component-icon">📺</div>
+                        <span>Oscilloscope</span>
+                    </div>
+                    <div class="component-item" data-component="function_generator" draggable="true">
+                        <div class="component-icon">🌊</div>
+                        <span>Function Generator</span>
+                    </div>
+                </div>
+                
+                <div class="component-category">
+                    <h4>Integrated Circuits</h4>
+                    <div class="component-item" data-component="opamp" draggable="true">
+                        <div class="component-icon">🔺</div>
+                        <span>Op-Amp</span>
+                    </div>
+                    <div class="component-item" data-component="timer555" draggable="true">
+                        <div class="component-icon">⏰</div>
+                        <span>555 Timer</span>
+                    </div>
+                    <div class="component-item" data-component="microcontroller" draggable="true">
+                        <div class="component-icon">🖥️</div>
+                        <span>Microcontroller</span>
+                    </div>
+                </div>
+                
+                <div class="component-category">
+                    <h4>Displays</h4>
+                    <div class="component-item" data-component="seven_segment" draggable="true">
+                        <div class="component-icon">🔢</div>
+                        <span>7-Segment Display</span>
+                    </div>
+                </div>
+                
+                <div class="component-category">
+                    <h4>Switches & Controls</h4>
+                    <div class="component-item" data-component="switch" draggable="true">
+                        <div class="component-icon">🔘</div>
+                        <span>Switch</span>
+                    </div>
+                </div>
+                
+                <div class="component-category">
+                    <h4>Connections</h4>
+                    <div class="component-item" data-component="wire" draggable="true">
+                        <div class="component-icon">🔗</div>
+                        <span>Wire</span>
+                    </div>
+                </div>
+            </aside>
+            
+            <main class="circuit-board-container">
+                <canvas id="circuitBoard" width="800" height="600"></canvas>
+                <div class="grid-overlay"></div>
+            </main>
+        </div>
+        
+        <div class="properties-panel" id="propertiesPanel">
+            <h3>Component Properties</h3>
+            <div id="propertyControls">
+                <p>Select a component to edit its properties</p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="components.js"></script>
+    <script src="circuit-simulator.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
